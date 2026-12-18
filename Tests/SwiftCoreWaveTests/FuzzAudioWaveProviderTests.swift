@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-@testable import SwiftCoreWave
 import Foundation
+@testable import SwiftCoreWave
 import XCTest
 
 /// Deterministic fuzz/stress tests for `WaveAudioSession` path handling.

@@ -1,5 +1,5 @@
-@testable import SwiftCoreWave
 import Foundation
+@testable import SwiftCoreWave
 import XCTest
 
 final class DemoDelegateTests: XCTestCase {

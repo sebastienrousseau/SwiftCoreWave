@@ -1,6 +1,6 @@
-@testable import SwiftCoreWave
 import AVFoundation
 import Foundation
+@testable import SwiftCoreWave
 import XCTest
 
 final class SwiftCoreWaveEdgeCaseTests: XCTestCase {

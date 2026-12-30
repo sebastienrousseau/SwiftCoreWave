@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 cff-version: 1.2.0
-title: AudioWaveLib
+title: SwiftCoreWave
 message: >-
   If you use this software in research or development, please cite it using
   these metadata.
@@ -10,8 +10,10 @@ authors:
   - given-names: Sebastien
     family-names: Rousseau
     email: sebastienrousseau@users.noreply.github.com
-repository-code: https://github.com/sebastienrousseau/AudioWaveLib
-url: https://github.com/sebastienrousseau/AudioWaveLib
+repository-code: https://github.com/sebastienrousseau/SwiftCoreWave
+url: https://github.com/sebastienrousseau/SwiftCoreWave
 abstract: >-
   Swift library for audio waveform processing and visualization.
 license: Apache-2.0 OR MIT
+version: 0.0.9
+date-released: "2026-12-30"

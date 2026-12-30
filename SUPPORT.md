@@ -3,7 +3,7 @@
 
 # Support
 
-- **Bugs and feature requests**: open an issue on [GitHub](https://github.com/sebastienrousseau/AudioWaveLib/issues/new/choose).
+- **Bugs and feature requests**: open an issue on [GitHub](https://github.com/sebastienrousseau/SwiftCoreWave/issues/new/choose).
 - **Security vulnerabilities**: report privately using [SECURITY.md](SECURITY.md), never in a public issue.
 - **Documentation**: see [README.md](README.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 

@@ -6,8 +6,8 @@ on:
   pull_request:
     paths:
       - 'Sources/**'
-      - 'sources/**'
       - '.clusterfuzzlite/**'
+      - 'fuzz/**'
 
 permissions: read-all
 

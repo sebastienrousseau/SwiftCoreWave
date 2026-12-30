@@ -11,25 +11,14 @@ let package = Package(
             name: "SwiftCoreWave",
             targets: ["SwiftCoreWave"]
         ),
-        .executable(
-            name: "SwiftCoreWaveSample",
-            targets: ["SwiftCoreWaveSample"]
-        ),
     ],
     dependencies: [
-        .package(url: "https://github.com/sebastienrousseau/SwiftCore.git", from: "0.0.5")
+        .package(url: "https://github.com/sebastienrousseau/SwiftCore.git", .upToNextMinor(from: "0.0.5"))
     ],
     targets: [
         .target(
             name: "SwiftCoreWave",
             dependencies: [.product(name: "SwiftCore", package: "SwiftCore")]
-        ),
-        .executableTarget(
-            name: "SwiftCoreWaveSample",
-            dependencies: ["SwiftCoreWave"],
-            path: "Examples/SwiftCoreWaveSample",
-            exclude: ["../../file.mp3"],
-            sources: ["main.swift"]
         ),
         .testTarget(
             name: "SwiftCoreWaveTests",
@@ -38,3 +27,16 @@ let package = Package(
     ],
     swiftLanguageModes: [.v5]
 )
+
+#if os(macOS)
+    // The sample is a Cocoa app, so it exists only where Cocoa does.
+    package.targets.append(
+        .executableTarget(
+            name: "SwiftCoreWaveSample",
+            dependencies: ["SwiftCoreWave"],
+            path: "Examples/SwiftCoreWaveSample",
+            exclude: ["../../file.mp3"],
+            sources: ["main.swift"]
+        )
+    )
+#endif

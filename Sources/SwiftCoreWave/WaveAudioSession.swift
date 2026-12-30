@@ -1,14 +1,19 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
+#if canImport(AVFoundation)
 import AVFoundation
 import Foundation
 
-/// The current version of SwiftCoreWave.
-public let audioWaveLibVersion = "0.0.3" // swiftlint:disable:this prefixed_toplevel_constant
-
 /// An enumeration representing the possible errors that can occur in the WaveAudioSession.
 public enum WaveAudioSessionError: Error, Equatable {
+    /// The URL is not a file URL.
     case invalidURL
+    /// The file could not be opened as audio; the value says why.
     case fileInitializationFailed(String)
+    /// The file holds no frames, or a format that cannot be read.
     case invalidFrameCountOrFormat
+    /// Reading the samples failed; the value says why.
     case audioProcessingFailed(String)
 }
 
@@ -51,6 +56,7 @@ public struct AudioProcessingConfig: Sendable {
     /// Maximum total memory usage in bytes (default: 100MB)
     public let maxMemoryUsage: Int
 
+    /// Creates limits for reading a file.
     public init(
         maxChunkSize: AVAudioFrameCount = 1_048_576,
         maxMemoryUsage: Int = 104_857_600
@@ -103,7 +109,7 @@ public class WaveAudioSession: @unchecked Sendable {
     /// Thread-safe access to processed audio sample data.
     ///
     /// A single channel of samples, not interleaved audio. For a multi-channel
-    /// file only the first channel is collected — this series is intended for
+    /// file only the first channel is collected: this series is intended for
     /// waveform rendering, where one channel is the usual input. Callers
     /// needing every channel should read the file through `AVAudioFile`
     /// directly.
@@ -126,8 +132,10 @@ public class WaveAudioSession: @unchecked Sendable {
         set { _atomicProcessingTask.value = newValue }
     }
 
+    /// Receives the result or the error, on the main queue.
     public weak var delegate: WaveAudioSessionDelegate?
 
+    /// Opens the audio file at `url`; throws a ``WaveAudioSessionError`` when it cannot.
     public init(url: URL) throws {
         guard url.isFileURL else {
             throw WaveAudioSessionError.invalidURL
@@ -139,10 +147,12 @@ public class WaveAudioSession: @unchecked Sendable {
         }
     }
 
+    /// Reads the samples in the background with the default limits.
     public func createSampleData() {
         createSampleData(config: AudioProcessingConfig.default)
     }
 
+    /// Reads the samples in the background with the given limits.
     public func createSampleData(config: AudioProcessingConfig) {
         guard let audioFile else {
             delegate?.statusUpdated(
@@ -288,7 +298,7 @@ public class WaveAudioSession: @unchecked Sendable {
                     // A read of zero frames does not advance `currentFrame`,
                     // so without this guard the enclosing `while` spins
                     // forever on a file whose header claims more frames than
-                    // are actually readable — a truncated download, or any
+                    // are actually readable: a truncated download, or any
                     // malformed file. It runs on a background queue, so the
                     // symptom is a pinned core and a delegate that is never
                     // called, rather than a crash.
@@ -337,3 +347,4 @@ public class WaveAudioSession: @unchecked Sendable {
         return (allSamples, nil)
     }
 }
+#endif

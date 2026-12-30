@@ -1,3 +1,4 @@
+#if canImport(AVFoundation)
 import Foundation
 @testable import SwiftCoreWave
 import XCTest
@@ -102,7 +103,7 @@ final class SwiftCoreWaveTests: XCTestCase {
     // MARK: - Version Tests
 
     func testSwiftCoreWaveVersion() {
-        XCTAssertEqual(audioWaveLibVersion, "0.0.3")
+        XCTAssertEqual(WaveVersion.current, "0.0.9")
     }
 
     // MARK: - Error Tests
@@ -337,3 +338,4 @@ final class SwiftCoreWaveTests: XCTestCase {
         }
     }
 }
+#endif

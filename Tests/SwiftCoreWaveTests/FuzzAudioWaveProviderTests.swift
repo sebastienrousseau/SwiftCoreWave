@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
+#if canImport(AVFoundation)
 import Foundation
 @testable import SwiftCoreWave
 import XCTest
@@ -27,3 +28,4 @@ final class FuzzAudioWaveProviderTests: XCTestCase {
         }
     }
 }
+#endif

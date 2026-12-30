@@ -28,6 +28,7 @@ final class AudioFormatAndAsyncTests: XCTestCase {
         XCTAssertFalse(AudioFormat.ogg.isSupportedByAVFoundation)
     }
 
+    #if canImport(AVFoundation)
     func testLoadSamplesAsyncReturnsSamplesForValidWAV() async throws {
         let testFile = TestAudioFile(fileName: "async_valid_wav")
         try testFile.createFile()
@@ -37,4 +38,5 @@ final class AudioFormatAndAsyncTests: XCTestCase {
         let samples = try await provider.loadSamples()
         XCTAssertFalse(samples.isEmpty)
     }
+    #endif
 }

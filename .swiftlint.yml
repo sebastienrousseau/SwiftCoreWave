@@ -1,4 +1,4 @@
-# SwiftLint Configuration for AudioWaveLib
+# SwiftLint Configuration for SwiftCoreWave
 # Enforces strict Swift coding standards
 
 # Files to exclude from linting
@@ -6,6 +6,7 @@ excluded:
   - .build
   - .swiftpm
   - Examples
+  - fuzz
   - Package.swift
 
 # Opt-in rules (beyond defaults)

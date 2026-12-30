@@ -5,30 +5,45 @@ import Foundation
 
 /// Errors thrown while parsing or encoding RIFF/WAVE PCM payloads.
 public enum WAVCodecError: Error, Equatable, Sendable {
+    /// There are too few bytes to hold a header.
     case dataTooShort
+    /// The bytes are not a RIFF container with WAVE content.
     case invalidContainer
+    /// The audio is not integer PCM; the value is the format code found.
     case unsupportedFormat(UInt16)
+    /// A parameter is out of range, such as no channels or a sample rate of 0.
     case invalidParameters
+    /// The container has no `data` chunk.
     case missingDataChunk
+    /// The `data` chunk claims more bytes than there are.
     case truncatedDataChunk
+    /// The samples are not 16 bits wide; the value is the width found.
     case unsupportedBitDepth(UInt16)
 }
 
 /// Parsed canonical metadata for an uncompressed RIFF/WAVE PCM stream.
 public struct WAVHeader: Equatable, Sendable {
+    /// Format code from the `fmt` chunk; 1 is integer PCM.
     public let audioFormat: UInt16
+    /// Number of channels.
     public let channels: UInt16
+    /// Frames per second.
     public let sampleRate: UInt32
+    /// Width of one sample in bits.
     public let bitsPerSample: UInt16
+    /// Offset of the first sample from the start of the file, in bytes.
     public let dataOffset: Int
+    /// Length of the samples in bytes.
     public let dataByteCount: Int
 
+    /// Number of frames; one frame holds one sample per channel.
     public var frameCount: Int {
         let bytesPerFrame = Int(channels) * max(1, Int(bitsPerSample) / 8)
         guard bytesPerFrame > 0 else { return 0 }
         return dataByteCount / bytesPerFrame
     }
 
+    /// Length of the audio in seconds.
     public var durationSeconds: Double {
         guard sampleRate > 0 else { return 0 }
         return Double(frameCount) / Double(sampleRate)

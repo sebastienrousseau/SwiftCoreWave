@@ -15,6 +15,7 @@ public struct AudioMeterSnapshot: Equatable, Sendable {
     /// Total valid samples processed since initialization or `reset()`.
     public let totalSamples: UInt64
 
+    /// Creates a snapshot.
     public init(
         smoothedPeak: Double,
         windowRMS: Double,
@@ -33,13 +34,17 @@ public struct AudioMeterSnapshot: Equatable, Sendable {
 /// Designed for real-time audio meters and large-file streaming without loading an entire
 /// track into memory (advances SwiftCoreWave #2 and #3).
 public struct WaveformStreamAccumulator: Sendable {
+    /// Number of samples in the window.
     public let windowCapacity: Int
+    /// Samples per second.
     public let sampleRate: Double
+    /// Samples received so far.
     public private(set) var totalSamples: UInt64 = 0
 
     private var ring: RingBuffer<Float>
     private var peakFilter: OneEuroFilter
 
+    /// Creates an accumulator; `minCutoff` and `beta` tune the peak's smoothing.
     public init(
         windowCapacity: Int = 1_024,
         sampleRate: Double = 44_100,

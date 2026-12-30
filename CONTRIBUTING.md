@@ -1,58 +1,15 @@
-# Contributing to `AudioWaveLib`
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
-Welcome! We're thrilled that you're interested in contributing to the `AudioWaveLib` library. Whether you're looking to evangelize, submit feedback, or contribute code, we appreciate your involvement in making `AudioWaveLib` a better tool for everyone. Here's how you can get started.
+# Contributing
 
-## Evangelize
+1. Open an issue before a change to the public API.
+2. Fork, and branch from `main`.
+3. Keep the library free of renderers and new packages, and its results the
+   same on every platform. Add a test that fails without your change.
+4. Run `make check` ([DEVELOPMENT.md](DEVELOPMENT.md) says what it needs). On
+   Linux, `swift test` and `make hygiene` are enough; CI runs the rest.
+5. Sign off your commits (`git commit -s`) and open a pull request.
 
-One of the simplest ways to help us out is by spreading the word about AudioWaveLib. We believe that a bigger, more involved community makes for a better framework, and that better frameworks make the world a better place. If you know people who might benefit from using AudioWaveLib, please let them know!
-
-## How to Contribute
-
-If you're interested in making a more direct contribution, there are several ways you can help us improve AudioWaveLib. Here are some guidelines for submitting feedback, bug reports, and code contributions.
-
-### Feedback
-
-Your feedback is incredibly valuable to us, and we're always looking for ways to make AudioWaveLib better. If you have ideas, suggestions, or questions about AudioWaveLib, we'd love to hear them. Here's how you can provide feedback:
-
-- Click [here][2] to submit a new feedback.
-- Use a descriptive title that clearly summarizes your feedback.
-- Provide a detailed description of the issue or suggestion.
-- Be patient while we review and respond to your feedback.
-
-### Bug Reports
-
-If you encounter a bug while using AudioWaveLib, please let us know so we can fix it. Here's how you can submit a bug report:
-
-- Click [here][2] to submit a new issue.
-- Use a descriptive title that clearly summarizes the bug.
-- Provide a detailed description of the issue, including steps to reproduce it.
-- Be patient while we review and respond to your bug report.
-
-### Code Contributions
-
-If you're interested in contributing code to AudioWaveLib, we're excited to have your help! Here's what you need to know:
-
-#### Feature Requests
-
-If you have an idea for a new feature or improvement, we'd love to hear it. Here's how you can contribute code for a new feature to AudioWaveLib:
-
-- Fork the repo.
-- Clone the AudioWaveLib[1] repo by running:
-  `git clone https://github.com/sebastienrousseau/AudioWaveLib`
-- Edit files in the `Sources/AudioWaveLib/` folder. This contains the source code for AudioWaveLib.
-- Submit a pull request, and we'll review and merge your changes if they fit with our vision for AudioWaveLib.
-
-#### Submitting Code
-
-If you've identified a bug or have a specific code improvement in mind, we welcome your pull requests. Here's how to submit your code changes:
-
-- Fork the repo.
-- Clone the AudioWaveLib repo by running:
-  `git clone https://github.com/sebastienrousseau/AudioWaveLib`
-- Edit files in the `Sources/AudioWaveLib/` folder. This contains the source code for AudioWaveLib.
-- Submit a pull request, and we'll review and merge your changes if they fit with our vision for AudioWaveLib.
-
-We hope that this guide has been helpful in explaining how you can contribute to AudioWaveLib. Thank you for your interest and involvement in our project!
-
-[1]: https://github.com/sebastienrousseau/AudioWaveLib
-[2]: https://github.com/sebastienrousseau/AudioWaveLib/issues/new
+By contributing you agree that your work is licensed under Apache-2.0 or MIT,
+at the user's option. The [code of conduct](CODE_OF_CONDUCT.md) applies.

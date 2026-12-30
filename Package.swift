@@ -11,13 +11,9 @@ let package = Package(
             name: "SwiftCoreWave",
             targets: ["SwiftCoreWave"]
         ),
-        .executable(
-            name: "SwiftCoreWaveSample",
-            targets: ["SwiftCoreWaveSample"]
-        ),
     ],
     dependencies: [
-        .package(url: "https://github.com/sebastienrousseau/SwiftCore.git", from: "0.0.5")
+        .package(url: "https://github.com/sebastienrousseau/SwiftCore.git", .upToNextMinor(from: "0.0.5"))
     ],
     targets: [
         .target(

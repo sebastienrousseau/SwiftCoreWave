@@ -1,3 +1,4 @@
+#if canImport(AVFoundation)
 import Foundation
 @testable import SwiftCoreWave
 import XCTest
@@ -187,3 +188,4 @@ private class MockPerformanceDelegate: WaveAudioSessionDelegate {
         expectation.fulfill()
     }
 }
+#endif

@@ -1,0 +1,26 @@
+{
+  "actions": [
+    "actions/attest-build-provenance",
+    "actions/checkout",
+    "actions/upload-artifact",
+    "actions/upload-pages-artifact",
+    "github/codeql-action",
+    "google/clusterfuzzlite",
+    "ossf/scorecard-action",
+    "softprops/action-gh-release"
+  ],
+  "images": [
+    "gcr.io/oss-fuzz-base/base-builder-swift",
+    "swift"
+  ],
+  "npm": [],
+  "swift": [
+    "https://github.com/sebastienrousseau/SwiftCore"
+  ],
+  "tools": [
+    "markdownlint-cli2",
+    "rhysd/actionlint",
+    "swiftformat",
+    "swiftlint"
+  ]
+}

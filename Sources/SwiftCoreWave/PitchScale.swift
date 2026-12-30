@@ -5,8 +5,11 @@ import Foundation
 
 /// Musical pitch-shift helpers for adaptive audio cues (for example, rising combo chimes).
 public enum PitchScale: String, CaseIterable, Codable, Sendable {
+    /// Five notes per octave, without semitones.
     case pentatonic
+    /// The seven notes of the major scale.
     case major
+    /// All twelve semitones.
     case chromatic
 
     /// Semitone offsets above the root pitch for one octave and beyond.

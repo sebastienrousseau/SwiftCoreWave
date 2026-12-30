@@ -1,12 +1,13 @@
-# SwiftFormat Configuration for AudioWaveLib
+# SwiftFormat Configuration for SwiftCoreWave
 
 # File exclusions
---exclude .build,.swiftpm,Examples,Package.swift
+--exclude .build,.swiftpm,Examples,Package.swift,fuzz
 
 # Indentation
 --indent 4
 --tab-width 4
 --smart-tabs enabled
+--ifdef no-indent
 
 # Line length
 --max-width 120

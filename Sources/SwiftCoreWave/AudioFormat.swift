@@ -9,13 +9,21 @@ import Foundation
 /// `.ogg` (Ogg Vorbis) is recognized for validation and diagnostics but is not natively
 /// decoded by `AVFoundation`.
 public enum AudioFormat: String, CaseIterable, Codable, Sendable {
+    /// Waveform Audio File Format.
     case wav
+    /// MPEG-1 or MPEG-2 Audio Layer III.
     case mp3
+    /// Advanced Audio Coding, as a raw stream.
     case aac
+    /// Free Lossless Audio Codec.
     case flac
+    /// Apple's Core Audio Format.
     case caf
+    /// Audio Interchange File Format.
     case aiff
+    /// MPEG-4 audio.
     case m4a
+    /// Ogg container, usually with Vorbis audio.
     case ogg
 
     /// Initializes a format from a file extension (case-insensitive, optional leading dot).

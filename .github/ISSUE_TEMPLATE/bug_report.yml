@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+name: Bug report
+description: SwiftCoreWave behaves differently from its documentation.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security issues go through SECURITY.md, not here.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: For example 0.0.9, or the commit you use.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Swift version and platform
+      description: The output of `swift --version`, and the target platform.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Code to reproduce
+      description: The shortest code that shows it, with the seed if there is one.
+      render: swift
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behaviour
+    validations:
+      required: true

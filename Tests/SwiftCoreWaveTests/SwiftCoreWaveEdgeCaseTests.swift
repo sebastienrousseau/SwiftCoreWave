@@ -1,3 +1,4 @@
+#if canImport(AVFoundation)
 import AVFoundation
 import Foundation
 @testable import SwiftCoreWave
@@ -100,13 +101,13 @@ final class SwiftCoreWaveEdgeCaseTests: XCTestCase {
     ///
     /// `readChunkedSamples` advances by `chunkBuffer.frameLength`, so a read
     /// returning zero frames would leave `currentFrame` unchanged and the
-    /// enclosing `while` would never end — on a background queue, that is a
+    /// enclosing `while` would never end - on a background queue, that is a
     /// pinned core and a delegate that never fires. The library now guards
     /// against it explicitly.
     ///
     /// Note on what this test does and does not prove: it exercises the
     /// truncated-file path and asserts termination, but it does **not**
-    /// reproduce the zero-frame read — removing the guard leaves it passing.
+    /// reproduce the zero-frame read - removing the guard leaves it passing.
     /// AVAudioFile appears to reject or clamp such reads before the loop sees
     /// them. The guard is therefore defensive rather than a fix for a
     /// demonstrated hang, and this test is a termination regression net.
@@ -116,14 +117,14 @@ final class SwiftCoreWaveEdgeCaseTests: XCTestCase {
             let size = try handle.seekToEnd()
             // Drop the tail of the data chunk only. The RIFF header keeps its
             // original frame count, so AVAudioFile still opens the file and
-            // reports the full length — the shortfall only shows up as a
+            // reports the full length - the shortfall only shows up as a
             // short/zero read once the loop walks past the real data.
             try handle.truncate(atOffset: size - 2_048)
             try handle.close()
 
             guard let provider = try? WaveAudioSession(url: url) else {
                 // AVAudioFile can reject the truncated file outright, which is
-                // also an acceptable outcome — the point is that it terminates.
+                // also an acceptable outcome - the point is that it terminates.
                 return
             }
 
@@ -186,3 +187,4 @@ final class SwiftCoreWaveEdgeCaseTests: XCTestCase {
         }
     }
 }
+#endif

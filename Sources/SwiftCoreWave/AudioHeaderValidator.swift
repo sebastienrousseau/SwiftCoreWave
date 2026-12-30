@@ -5,9 +5,13 @@ import Foundation
 
 /// Diagnostics returned when validating an audio file header against known container signatures.
 public enum AudioHeaderValidationError: Error, Equatable, Sendable {
+    /// There is no data to check.
     case emptyData
+    /// There are too few bytes to hold a header.
     case truncatedHeader(minimumBytes: Int, actualBytes: Int)
+    /// The bytes start with no signature this library knows.
     case unrecognizedSignature
+    /// The bytes are a different format from the one expected.
     case formatMismatch(expected: AudioFormat, detected: AudioFormat)
 }
 

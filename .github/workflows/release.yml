@@ -5,15 +5,16 @@ name: Release
 on:
   push:
     tags:
-      - 'v*'
-      - '[0-9]*.[0-9]*.[0-9]*'
+      - 'v[0-9]+.[0-9]+.[0-9]+'
 
-permissions: read-all
+permissions:
+  contents: read
 
 jobs:
   release:
-    name: Package, Checksum, and Attest Release
+    name: Verify, package, attest and publish
     runs-on: macos-latest
+    timeout-minutes: 60
     permissions:
       contents: write
       id-token: write
@@ -25,22 +26,46 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
+      # The checkout replaces an annotated tag with its commit; fetch the tag
+      # itself, or there is no signature to verify.
+      - name: Verify the signed tag against KEYS.asc
+        run: |
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          Scripts/verify-tag.sh "$GITHUB_REF_NAME"
+
       - name: Build release
         run: swift build -c release
 
-      - name: Generate checksums and dependency manifest
+      - name: Reproducible release archive
+        run: make reproducible
+
+      - name: Source archive, SBOM and checksums
         run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          ARCHIVE="SwiftCoreWave-$VERSION.tar.gz"
           mkdir -p dist
-          swift package show-dependencies --format json > dist/dependencies.sbom.json
-          git archive --format=tar.gz --prefix="${GITHUB_REPOSITORY#*/}-${GITHUB_REF_NAME}/" -o "dist/${GITHUB_REPOSITORY#*/}-${GITHUB_REF_NAME}-src.tar.gz" HEAD
-          cd dist && shasum -a 256 * > SHA256SUMS
+          Scripts/archive.sh "dist/$ARCHIVE"
+          python3 Scripts/sbom.py SwiftCoreWave "$VERSION" "dist/$ARCHIVE" > "dist/SwiftCoreWave-$VERSION.spdx.json"
+          cd dist && shasum -a 256 -- * > SHA256SUMS
 
       - name: Attest build provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: 'dist/*'
 
+      - name: Release title and notes
+        id: notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          python3 Scripts/release-notes.py "$GITHUB_REPOSITORY" "$VERSION" dist/SHA256SUMS > "$RUNNER_TEMP/notes.md"
+          echo "title=SwiftCoreWave $VERSION" >> "$GITHUB_OUTPUT"
+          echo "path=$RUNNER_TEMP/notes.md" >> "$GITHUB_OUTPUT"
+
       - name: Publish GitHub release assets
-        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
+          name: ${{ steps.notes.outputs.title }}
+          body_path: ${{ steps.notes.outputs.path }}
           files: dist/*

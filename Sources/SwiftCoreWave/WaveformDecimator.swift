@@ -15,10 +15,14 @@ public enum WaveformBucketMode: String, CaseIterable, Codable, Sendable {
 
 /// Asymmetric min/max/RMS envelope bucket for high-resolution waveform rendering.
 public struct WaveformEnvelopeBucket: Equatable, Codable, Sendable {
+    /// Lowest sample in the bucket.
     public let min: Float
+    /// Highest sample in the bucket.
     public let max: Float
+    /// Root mean square of the bucket's samples.
     public let rms: Float
 
+    /// Creates a bucket.
     public init(min: Float, max: Float, rms: Float) {
         self.min = min
         self.max = max

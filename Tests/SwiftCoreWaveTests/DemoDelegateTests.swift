@@ -1,3 +1,4 @@
+#if canImport(AVFoundation)
 import Foundation
 @testable import SwiftCoreWave
 import XCTest
@@ -151,3 +152,4 @@ final class DemoDelegateTests: XCTestCase {
         XCTAssertFalse(demoDelegate.capturedOutput.isEmpty)
     }
 }
+#endif

@@ -3,7 +3,7 @@
 
 # Governance
 
-Sebastien Rousseau maintains AudioWaveLib. Anyone may propose a change by issue or pull request.
+Sebastien Rousseau maintains SwiftCoreWave. Anyone may propose a change by issue or pull request.
 
 - **Decisions** are made in pull requests. Notable architectural decisions are recorded in `docs/adr/`.
 - **Merging** into `main` and tagging releases are the maintainer's responsibility (`AGENTS.md` section 4).

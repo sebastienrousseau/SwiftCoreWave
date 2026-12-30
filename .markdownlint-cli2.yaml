@@ -20,6 +20,7 @@ config:
 globs:
   - "**/*.md"
 ignores:
+  - "**/.build/**"
   - ".venv/**"
   - "build/**"
   - "site/**"
